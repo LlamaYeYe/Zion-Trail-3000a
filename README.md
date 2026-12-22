@@ -2,7 +2,7 @@
 
 An *Oregon Trail*-style survival game for the Pip-Boy 3000a, set in the Fallout world. Unofficial fan project.
 
-> **v1.0.0.** This build has been played on one Pip-Boy 3000a, the author's. It has not been tried on a clean install on another Pip-Boy, and it needs about 10 KB of free Storage on the first start (see Notes). If it crashes, please open an issue and attach `MEM.LOG`, `ZNAT.LOG` and the Pip-Boy's console log.
+> **v1.0.0.** This build has been played on one Pip-Boy 3000a, the author's. It has not been tried on a clean install on another Pip-Boy, and it needs about 10 KB of free Storage on the first start (see Notes). If it crashes, please open an issue and attach the Pip-Boy's console log.
 
 ## Info
 
@@ -48,19 +48,20 @@ The main menu has **Game Mechanics and Control Functions**, 16 short pages that 
 - Repair kits are never a sure find: the first one turns up about six times in ten, the next less often, and when none turns up it is a spare part. Any of the five can be the one who takes a hit (Eyebot too, from a blast, a rockfall or a mauling, not from a bite).
 - Weapons wear out and break in fights, and repair kits mend them. Eyebot never falls ill; only a fight can hurt it, and it heals only by resting or with scrap metal and electronics.
 - Music and sound effects play, and the Volume Adjustment entry on the main menu sets each one.
+- **Loading a scene:** while a big new picture is read from the card, the screen stays on: the text and frames of the new screen appear first, with a black place where the picture goes, and the picture then draws in from the top. (An earlier build switched the display off for that moment; that is gone.)
 - A trail cannot be saved: leaving ends the run. The top 10 scores are kept in the Hall of Zion, and after a run you can send your score to the online scoreboard with your phone (a QR code).
 - This repo is laid out like the SD card: the `APPINFO` folder and `HOLO/ZIONTRAIL/`, with every game file directly in that folder (the release zip is laid out the same way). The picture is 400 x 300, centred on the 480 x 320 screen. A screen that has to be read from the card says Loading... at the top for a moment the first time you reach it.
-- The game needs about 3,900 free blocks of memory to start. With less, it says so on the screen and you can leave or try anyway. If a file is missing or damaged, the screen says so. It writes two small log files on the SD card: `ZNAT.LOG` (at every start, see Colour screen) and `MEM.LOG` (one line each time a screen loads; it is there to find memory problems in this version, and you can delete it at any time). On the first start it also copies three small files (about 9 KB in all: `zionnat`, `zionhyb` and `zionhd`) into the Pip-Boy's own Storage, so that code can run from flash instead of memory. It does this only when Storage has room, it never touches the Pip-Boy's own files and it never runs a Storage clean-up. If there is no room, `ZNAT.LOG` says so. Those three files stay in Storage until Storage is cleared.
+- The game needs about 3,900 free blocks of memory to start. With less, it says so on the screen and you can leave or try anyway. If a file is missing or damaged, the screen says so. It writes no log files (earlier builds wrote `MEM.LOG` and `ZNAT.LOG`; you can delete those). On the first start it also copies three small files (about 9 KB in all: `zionnat`, `zionhyb` and `zionhd`) into the Pip-Boy's own Storage, so that code can run from flash instead of memory. It does this only when Storage has room, it never touches the Pip-Boy's own files and it never runs a Storage clean-up. If there is no room, the colour code runs from memory when there is enough of it; if not, the game keeps the Pip-Boy's own screen, says why in the note under the menu rows, and still plays. Those three files stay in Storage until Storage is cleared.
 
 ## Colour screen
 
 The game draws its pictures in full colour, from the author's own colour art: every scene has its own colours, and so do the characters, animals and supply icons. The Pip-Boy's normal screen has four shades of one colour, so the game sends its picture to the LCD itself with a small piece of compiled C code, `ZNAT.BIN` (its source, `ZNAT.c`, is in this repo). It writes the LCD directly, never touches the LCD timing register, and the only things it puts in flash are the three small Storage files described in Notes. The text, frames and menus are green; to change those four colours, put four colours of 6 hex digits, one a line, in a file `ZUI.TXT` next to `ZNAT.BIN` (the first one is the background).
 
-- **ZNAT.LOG:** at every start the game writes `ZNAT.LOG` next to `ZNAT.BIN`. It says `C screen 4: on`, or `off` and the reason (not enough memory, `ZNAT.BIN` missing and so on). When it is off, the game uses the Pip-Boy's own screen and still plays.
+- **If the colour screen cannot start** (not enough memory, `ZNAT.BIN` missing and so on), the game uses the Pip-Boy's own screen and still plays. The note under the menu rows says why.
 - **If the Pip-Boy froze or restarted** while the game was starting, `ZNAT.TRY` stays on the card and the game keeps the Pip-Boy's own screen until you delete `ZNAT.TRY`.
 - **To turn the colour off for good,** delete `ZNAT.BIN`.
 - **Memory:** the colour screen needs about 1,530 free blocks of memory at the start of the game.
-- **Tested on:** the 3000a version has run on a real Pip-Boy 3000a (`ZNAT.LOG` said `C screen 4: on` and the colours showed).
+- **Tested on:** the 3000a version has run on a real Pip-Boy 3000a (the colour screen was on and the colours showed).
 
 ## Sound Effects
 
