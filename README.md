@@ -2,14 +2,14 @@
 
 An *Oregon Trail*-style survival game for the Pip-Boy 3000a, set in the Fallout world. Unofficial fan project.
 
-> **Test version (test 42).** This build has been played on one Pip-Boy 3000a, the author's. It has not been tried on a clean install on another Pip-Boy, and it needs about 10 KB of free Storage on the first start (see Notes). If it crashes, please open an issue and attach `MEM.LOG`, `ZNAT.LOG` and the Pip-Boy's console log.
+> **v1.0.0.** This build has been played on one Pip-Boy 3000a, the author's. It has not been tried on a clean install on another Pip-Boy, and it needs about 10 KB of free Storage on the first start (see Notes). If it crashes, please open an issue and attach `MEM.LOG`, `ZNAT.LOG` and the Pip-Boy's console log.
 
 ## Info
 
 |                               |                                                                                                                    |
 | ----------------------------- | ------------------------------------------------------------------------------------------------------------------ |
 | **Name**                      | Zion Trail                                                                                                         |
-| **Version**                   | 1.0.0                                                                                                              |
+| **Version**                   | v1.0.0                                                                                                             |
 | **Author**                    | LlamaYeYe                                                                                                          |
 | **Device**                    | Pip-Boy 3000a (the Fallout 3 and New Vegas Pip-Boy)                                                                |
 | **Pip-Boy 3000 Mk V version** | [Zion-Trail-Mk.-V](https://github.com/LlamaYeYe/Zion-Trail-Mk.-V)                                                  |
